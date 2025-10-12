@@ -13,9 +13,9 @@
             --dark-color: #1A535C;
             --light-color: #F7FFF7;
             --gradient: linear-gradient(135deg, #FF6B6B, #4ECDC4);
-            --admin-color: #9B59B6;
-            --payment-color: #27ae60;
             --seller-color: #3498db;
+            --payment-color: #27ae60;
+            --premium-color: #9B59B6;
         }
         
         * {
@@ -105,18 +105,14 @@
             gap: 15px;
         }
         
-        .cart-icon, .user-icon, .admin-icon, .seller-icon {
+        .cart-icon, .user-icon, .seller-icon {
             position: relative;
             cursor: pointer;
             transition: transform 0.3s;
         }
         
-        .cart-icon:hover, .user-icon:hover, .admin-icon:hover, .seller-icon:hover {
+        .cart-icon:hover, .user-icon:hover, .seller-icon:hover {
             transform: scale(1.1);
-        }
-        
-        .admin-icon {
-            color: var(--admin-color);
         }
         
         .seller-icon {
@@ -179,15 +175,6 @@
             color: var(--dark-color);
         }
         
-        .btn-admin {
-            background-color: var(--admin-color);
-            color: white;
-        }
-        
-        .btn-admin:hover {
-            background-color: #8e44ad;
-        }
-        
         .btn-seller {
             background-color: var(--seller-color);
             color: white;
@@ -208,6 +195,15 @@
         
         .btn-payment:hover {
             background-color: #219653;
+        }
+        
+        .btn-premium {
+            background-color: var(--premium-color);
+            color: white;
+        }
+        
+        .btn-premium:hover {
+            background-color: #8e44ad;
         }
         
         /* Hero Section */
@@ -561,17 +557,6 @@
             color: var(--dark-color);
         }
         
-        /* Employment Section */
-        .employment {
-            text-align: center;
-        }
-        
-        .employment p {
-            max-width: 700px;
-            margin: 0 auto 2rem;
-            color: #777;
-        }
-        
         /* Footer */
         footer {
             background-color: var(--dark-color);
@@ -872,8 +857,8 @@
             color: var(--dark-color);
         }
         
-        /* Admin Dashboard */
-        .admin-dashboard, .seller-dashboard {
+        /* Seller Dashboard */
+        .seller-dashboard {
             display: none;
             position: fixed;
             top: 0;
@@ -893,15 +878,8 @@
             align-items: center;
             padding: 1.5rem;
             border-bottom: 1px solid #eee;
-            color: white;
-        }
-        
-        .admin-dashboard .dashboard-header {
-            background: var(--admin-color);
-        }
-        
-        .seller-dashboard .dashboard-header {
             background: var(--seller-color);
+            color: white;
         }
         
         .dashboard-content {
@@ -915,12 +893,8 @@
         .dashboard-section h3 {
             margin-bottom: 1rem;
             color: var(--dark-color);
-            border-bottom: 2px solid var(--admin-color);
+            border-bottom: 2px solid var(--seller-color);
             padding-bottom: 0.5rem;
-        }
-        
-        .seller-dashboard .dashboard-section h3 {
-            border-bottom-color: var(--seller-color);
         }
         
         .service-list {
@@ -934,11 +908,7 @@
             padding: 1.5rem;
             border-radius: 8px;
             box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            border-left: 4px solid var(--admin-color);
-        }
-        
-        .seller-dashboard .service-item {
-            border-left-color: var(--seller-color);
+            border-left: 4px solid var(--seller-color);
         }
         
         .service-item h4 {
@@ -989,6 +959,72 @@
             border-color: var(--primary-color);
             background-color: var(--primary-color);
             color: white;
+        }
+        
+        /* Verification Steps */
+        .verification-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .verification-steps:before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #eee;
+            z-index: 1;
+        }
+        
+        .verification-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        .verification-step.active .step-number {
+            background: var(--seller-color);
+            color: white;
+        }
+        
+        .verification-step.completed .step-number {
+            background: var(--payment-color);
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 0.8rem;
+            text-align: center;
+        }
+        
+        /* Plan Limit Warning */
+        .plan-limit-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ffeaa7;
+            text-align: center;
         }
         
         /* Responsive */
@@ -1044,6 +1080,15 @@
             .pricing-card.popular:hover {
                 transform: translateY(-8px);
             }
+            
+            .verification-steps {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .verification-steps:before {
+                display: none;
+            }
         }
     </style>
 </head>
@@ -1062,15 +1107,12 @@
                         <li><a href="#categories">Categories</a></li>
                         <li><a href="#services">Services</a></li>
                         <li><a href="#pricing">Pricing</a></li>
-                        <li><a href="#user-services">Sell Services</a></li>
+                        <li><a href="#user-services">Become a Seller</a></li>
                     </ul>
                 </nav>
                 <div class="header-actions">
                     <div class="user-icon" id="userIcon">
                         <i class="fas fa-user"></i>
-                    </div>
-                    <div class="admin-icon" id="adminIcon" style="display: none;">
-                        <i class="fas fa-crown"></i>
                     </div>
                     <div class="seller-icon" id="sellerIcon" style="display: none;">
                         <i class="fas fa-store"></i>
@@ -1270,7 +1312,7 @@
     <section class="section pricing" id="pricing">
         <div class="container">
             <div class="section-title">
-                <h2>Choose Your Plan</h2>
+                <h2>Choose Your Seller Plan</h2>
                 <p>Select the perfect plan to boost your visibility and sales</p>
             </div>
             <div class="pricing-grid">
@@ -1287,8 +1329,9 @@
                         <li><i class="fas fa-check"></i> Standard visibility in search</li>
                         <li><i class="fas fa-times"></i> <del>Priority customer support</del></li>
                         <li><i class="fas fa-times"></i> <del>Advanced analytics</del></li>
+                        <li><i class="fas fa-times"></i> <del>Withdraw earnings anytime</del></li>
                     </ul>
-                    <button class="btn btn-outline">Get Started</button>
+                    <button class="btn btn-outline" id="freePlanBtn">Get Started</button>
                 </div>
                 
                 <!-- Basic Plan -->
@@ -1304,9 +1347,10 @@
                         <li><i class="fas fa-check"></i> Enhanced seller profile</li>
                         <li><i class="fas fa-check"></i> Higher visibility in search</li>
                         <li><i class="fas fa-check"></i> Priority customer support</li>
-                        <li><i class="fas fa-times"></i> <del>Advanced analytics</del></li>
+                        <li><i class="fas fa-check"></i> Basic analytics</li>
+                        <li><i class="fas fa-check"></i> Withdraw earnings anytime</li>
                     </ul>
-                    <button class="btn">Choose Plan</button>
+                    <button class="btn" id="basicPlanBtn">Choose Plan</button>
                 </div>
                 
                 <!-- Pro Plan -->
@@ -1322,8 +1366,9 @@
                         <li><i class="fas fa-check"></i> Highest visibility in search</li>
                         <li><i class="fas fa-check"></i> 24/7 priority support</li>
                         <li><i class="fas fa-check"></i> Advanced analytics dashboard</li>
+                        <li><i class="fas fa-check"></i> Instant withdrawals</li>
                     </ul>
-                    <button class="btn">Choose Plan</button>
+                    <button class="btn btn-premium" id="proPlanBtn">Choose Plan</button>
                 </div>
             </div>
         </div>
@@ -1432,7 +1477,6 @@
             <div class="login-options">
                 <button class="login-option-btn active" id="customerLoginBtn">Customer Login</button>
                 <button class="login-option-btn" id="sellerLoginBtn">Seller Login</button>
-                <button class="login-option-btn" id="developerLoginBtn">Developer Login</button>
             </div>
             
             <!-- Customer Login Form -->
@@ -1466,29 +1510,6 @@
                 <div class="form-footer">
                     <a href="#">Forgot Password?</a>
                     <a href="#" id="showSellerRegister">Become a Seller</a>
-                </div>
-            </form>
-            
-            <!-- Developer Login Form -->
-            <form id="developerLoginForm" style="display: none;">
-                <div class="success-message" id="devSuccessMessage" style="display: none;">
-                    Verification email sent to techaxiom0@gmail.com. Please check your inbox.
-                </div>
-                <div class="form-group">
-                    <label for="devEmail">Developer Email</label>
-                    <input type="email" id="devEmail" value="techaxiom0@gmail.com" readonly>
-                </div>
-                <div class="form-group">
-                    <label for="devPassword">Password</label>
-                    <input type="password" id="devPassword" required>
-                </div>
-                <div class="form-group">
-                    <label for="devCode">Verification Code</label>
-                    <input type="text" id="devCode" placeholder="Enter code sent to your email">
-                </div>
-                <button type="submit" class="btn btn-admin" style="width: 100%;">Verify & Login</button>
-                <div class="form-footer">
-                    <a href="#" id="sendVerification">Send Verification Code</a>
                 </div>
             </form>
         </div>
@@ -1533,7 +1554,24 @@
                 <h2>Become a Seller</h2>
                 <button class="close-modal">&times;</button>
             </div>
-            <form id="sellerRegisterForm">
+            
+            <div class="verification-steps">
+                <div class="verification-step active" id="step1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Account</div>
+                </div>
+                <div class="verification-step" id="step2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Verification</div>
+                </div>
+                <div class="verification-step" id="step3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Payment</div>
+                </div>
+            </div>
+            
+            <!-- Step 1: Account Creation -->
+            <form id="sellerRegisterFormStep1">
                 <div class="form-group">
                     <label for="sellerRegisterName">Full Name</label>
                     <input type="text" id="sellerRegisterName" required>
@@ -1554,11 +1592,143 @@
                     <label for="sellerSkills">Your Skills</label>
                     <input type="text" id="sellerSkills" placeholder="e.g. Web Design, Content Writing" required>
                 </div>
-                <button type="submit" class="btn btn-seller" style="width: 100%;">Become a Seller</button>
+                <button type="button" class="btn btn-seller" style="width: 100%;" id="nextToStep2">Continue to Verification</button>
                 <div class="form-footer">
                     <a href="#" id="showSellerLogin">Already a seller?</a>
                 </div>
             </form>
+            
+            <!-- Step 2: Identity Verification -->
+            <form id="sellerRegisterFormStep2" style="display: none;">
+                <div class="form-group">
+                    <label for="idType">ID Type</label>
+                    <select id="idType" required>
+                        <option value="">Select ID Type</option>
+                        <option value="passport">Passport</option>
+                        <option value="national_id">National ID</option>
+                        <option value="driver_license">Driver's License</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="idNumber">ID Number</label>
+                    <input type="text" id="idNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="idFront">ID Front Photo</label>
+                    <input type="file" id="idFront" accept="image/*" required>
+                </div>
+                <div class="form-group">
+                    <label for="idBack">ID Back Photo</label>
+                    <input type="file" id="idBack" accept="image/*" required>
+                </div>
+                <div class="form-group">
+                    <label for="selfiePhoto">Selfie with ID</label>
+                    <input type="file" id="selfiePhoto" accept="image/*" required>
+                </div>
+                <div class="payment-security">
+                    <i class="fas fa-lock"></i>
+                    <span>Your documents are secure and encrypted</span>
+                </div>
+                <button type="button" class="btn btn-outline" style="width: 48%;" id="backToStep1">Back</button>
+                <button type="button" class="btn btn-seller" style="width: 48%; float: right;" id="nextToStep3">Continue to Payment</button>
+            </form>
+            
+            <!-- Step 3: Payment Setup -->
+            <form id="sellerRegisterFormStep3" style="display: none;">
+                <div class="form-group">
+                    <label>Select Payment Method</label>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button type="button" class="btn btn-outline" style="flex: 1;" id="selectPaypal">PayPal</button>
+                        <button type="button" class="btn btn-outline" style="flex: 1;" id="selectBank">Bank Account</button>
+                    </div>
+                </div>
+                
+                <!-- PayPal Form -->
+                <div id="paypalForm" style="display: none;">
+                    <div class="form-group">
+                        <label for="paypalEmail">PayPal Email</label>
+                        <input type="email" id="paypalEmail">
+                    </div>
+                </div>
+                
+                <!-- Bank Account Form -->
+                <div id="bankForm" style="display: none;">
+                    <div class="form-group">
+                        <label for="bankName">Bank Name</label>
+                        <input type="text" id="bankName">
+                    </div>
+                    <div class="form-group">
+                        <label for="accountNumber">Account Number</label>
+                        <input type="text" id="accountNumber">
+                    </div>
+                    <div class="form-group">
+                        <label for="routingNumber">Routing Number</label>
+                        <input type="text" id="routingNumber">
+                    </div>
+                </div>
+                
+                <div class="payment-security">
+                    <i class="fas fa-lock"></i>
+                    <span>Your payment information is secure and encrypted</span>
+                </div>
+                <button type="button" class="btn btn-outline" style="width: 48%;" id="backToStep2">Back</button>
+                <button type="submit" class="btn btn-seller" style="width: 48%; float: right;">Complete Registration</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Plan Payment Modal -->
+    <div class="modal" id="planPaymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="planPaymentTitle">Upgrade Your Plan</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="payment-form">
+                <div class="form-group">
+                    <label for="planCardName">Name on Card</label>
+                    <input type="text" id="planCardName" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="planCardNumber">Card Number</label>
+                    <input type="text" id="planCardNumber" placeholder="1234 5678 9012 3456" required>
+                </div>
+                <div class="card-row">
+                    <div class="form-group">
+                        <label for="planCardExpiry">Expiry Date</label>
+                        <input type="text" id="planCardExpiry" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="planCardCvc">CVC</label>
+                        <input type="text" id="planCardCvc" placeholder="123" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="planBillingAddress">Billing Address</label>
+                    <input type="text" id="planBillingAddress" placeholder="123 Main St, City, Country" required>
+                </div>
+                
+                <div class="payment-security">
+                    <i class="fas fa-lock"></i>
+                    <span>Your payment information is secure and encrypted</span>
+                </div>
+                
+                <button type="button" class="btn btn-payment" id="completePlanPayment">
+                    <i class="fas fa-lock"></i> Pay Now - $<span id="planPaymentAmount">0</span>
+                </button>
+                
+                <div class="payment-methods" style="margin-top: 1.5rem; justify-content: center;">
+                    <div class="payment-method" style="padding: 10px;">
+                        <i class="fab fa-cc-visa payment-icon"></i>
+                    </div>
+                    <div class="payment-method" style="padding: 10px;">
+                        <i class="fab fa-cc-mastercard payment-icon"></i>
+                    </div>
+                    <div class="payment-method" style="padding: 10px;">
+                        <i class="fab fa-cc-paypal payment-icon"></i>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1569,6 +1739,14 @@
                 <h2>Create New Service</h2>
                 <button class="close-modal">&times;</button>
             </div>
+            
+            <!-- Plan Limit Warning for Free Users -->
+            <div class="plan-limit-warning" id="planLimitWarning" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                You've reached your service limit with the Free plan. Upgrade to create more services.
+                <button class="btn btn-premium" style="margin-top: 10px; width: 100%;" id="upgradeFromLimit">Upgrade Plan</button>
+            </div>
+            
             <form id="createServiceForm">
                 <div class="form-group">
                     <label for="serviceTitle">Service Title</label>
@@ -1680,28 +1858,6 @@
         </div>
     </div>
 
-    <!-- Admin Dashboard -->
-    <div class="admin-dashboard" id="adminDashboard">
-        <div class="dashboard-header">
-            <h2>Developer Dashboard</h2>
-            <button class="close-modal">&times;</button>
-        </div>
-        <div class="dashboard-content">
-            <div class="dashboard-section">
-                <h3>Platform Statistics</h3>
-                <p>Total Users: 1,250 | Total Sellers: 320 | Total Services: 890</p>
-                <button class="btn btn-admin">View Full Analytics</button>
-            </div>
-            
-            <div class="dashboard-section">
-                <h3>Manage Services</h3>
-                <div class="service-list" id="adminServiceList">
-                    <!-- Services will be added dynamically -->
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Seller Dashboard -->
     <div class="seller-dashboard" id="sellerDashboard">
         <div class="dashboard-header">
@@ -1710,33 +1866,37 @@
         </div>
         <div class="dashboard-content">
             <div class="dashboard-section">
+                <h3>My Plan: <span id="currentPlan">Free</span></h3>
+                <p>Services Created: <span id="servicesCount">0</span>/<span id="servicesLimit">3</span></p>
+                <button class="btn btn-premium" id="upgradePlanBtn">Upgrade Plan</button>
+            </div>
+            
+            <div class="dashboard-section">
                 <h3>My Services</h3>
                 <div class="service-list" id="sellerServiceList">
                     <!-- Services will be added dynamically -->
-                    <div class="service-item">
-                        <h4>Professional Logo Design</h4>
-                        <p>I will design a unique and modern logo for your brand.</p>
-                        <div class="service-actions">
-                            <button class="btn btn-seller">Edit</button>
-                            <button class="btn btn-outline">View Orders</button>
-                        </div>
-                    </div>
                 </div>
-                <button class="btn btn-seller" style="margin-top: 1rem;">
+                <button class="btn btn-seller" style="margin-top: 1rem;" id="createServiceDashboardBtn">
                     <i class="fas fa-plus"></i> Add New Service
                 </button>
             </div>
             
             <div class="dashboard-section">
+                <h3>Payment Account</h3>
+                <p id="paymentAccountStatus">No payment account linked</p>
+                <button class="btn btn-outline" id="managePaymentAccount">Manage Payment Account</button>
+            </div>
+            
+            <div class="dashboard-section">
                 <h3>Recent Orders</h3>
-                <p>You have 3 pending orders and 12 completed orders.</p>
+                <p>You have <span id="pendingOrders">0</span> pending orders and <span id="completedOrders">0</span> completed orders.</p>
                 <button class="btn btn-outline">View All Orders</button>
             </div>
             
             <div class="dashboard-section">
                 <h3>Earnings</h3>
-                <p>Total Earnings: $1,250 | This Month: $320</p>
-                <button class="btn btn-seller">Withdraw Funds</button>
+                <p>Total Earnings: $<span id="totalEarnings">0</span> | Available for Withdrawal: $<span id="availableEarnings">0</span></p>
+                <button class="btn btn-seller" id="withdrawEarnings">Withdraw Funds</button>
             </div>
         </div>
     </div>
@@ -1744,30 +1904,32 @@
     <script>
         // DOM Elements
         const userIcon = document.getElementById('userIcon');
-        const adminIcon = document.getElementById('adminIcon');
         const sellerIcon = document.getElementById('sellerIcon');
         const cartIcon = document.getElementById('cartIcon');
         const loginModal = document.getElementById('loginModal');
         const registerModal = document.getElementById('registerModal');
         const sellerRegisterModal = document.getElementById('sellerRegisterModal');
         const createServiceModal = document.getElementById('createServiceModal');
+        const planPaymentModal = document.getElementById('planPaymentModal');
         const paymentModal = document.getElementById('paymentModal');
         const cartModal = document.getElementById('cartModal');
-        const adminDashboard = document.getElementById('adminDashboard');
         const sellerDashboard = document.getElementById('sellerDashboard');
         const closeModalButtons = document.querySelectorAll('.close-modal');
         const showRegister = document.getElementById('showRegister');
         const showLogin = document.getElementById('showLogin');
         const showSellerRegister = document.getElementById('showSellerRegister');
         const showSellerLogin = document.getElementById('showSellerLogin');
-        const sendVerification = document.getElementById('sendVerification');
         const customerLoginBtn = document.getElementById('customerLoginBtn');
         const sellerLoginBtn = document.getElementById('sellerLoginBtn');
-        const developerLoginBtn = document.getElementById('developerLoginBtn');
         const customerLoginForm = document.getElementById('customerLoginForm');
         const sellerLoginForm = document.getElementById('sellerLoginForm');
-        const developerLoginForm = document.getElementById('developerLoginForm');
         const createServiceBtn = document.getElementById('createServiceBtn');
+        const createServiceDashboardBtn = document.getElementById('createServiceDashboardBtn');
+        const upgradePlanBtn = document.getElementById('upgradePlanBtn');
+        const freePlanBtn = document.getElementById('freePlanBtn');
+        const basicPlanBtn = document.getElementById('basicPlanBtn');
+        const proPlanBtn = document.getElementById('proPlanBtn');
+        const upgradeFromLimit = document.getElementById('upgradeFromLimit');
         const addToCartButtons = document.querySelectorAll('.add-to-cart');
         const cartItems = document.getElementById('cartItems');
         const cartTotal = document.getElementById('cartTotal');
@@ -1776,24 +1938,50 @@
         const emptyCartMessage = document.getElementById('emptyCartMessage');
         const checkoutBtn = document.getElementById('checkoutBtn');
         const completePayment = document.getElementById('completePayment');
-        const devSuccessMessage = document.getElementById('devSuccessMessage');
+        const completePlanPayment = document.getElementById('completePlanPayment');
         const createServiceForm = document.getElementById('createServiceForm');
+        const planLimitWarning = document.getElementById('planLimitWarning');
+        const sellerServiceList = document.getElementById('sellerServiceList');
+        const currentPlan = document.getElementById('currentPlan');
+        const servicesCount = document.getElementById('servicesCount');
+        const servicesLimit = document.getElementById('servicesLimit');
+        const paymentAccountStatus = document.getElementById('paymentAccountStatus');
+        const managePaymentAccount = document.getElementById('managePaymentAccount');
+        const withdrawEarnings = document.getElementById('withdrawEarnings');
 
-        // Cart data
+        // Seller registration steps
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const sellerRegisterFormStep1 = document.getElementById('sellerRegisterFormStep1');
+        const sellerRegisterFormStep2 = document.getElementById('sellerRegisterFormStep2');
+        const sellerRegisterFormStep3 = document.getElementById('sellerRegisterFormStep3');
+        const nextToStep2 = document.getElementById('nextToStep2');
+        const nextToStep3 = document.getElementById('nextToStep3');
+        const backToStep1 = document.getElementById('backToStep1');
+        const backToStep2 = document.getElementById('backToStep2');
+        const selectPaypal = document.getElementById('selectPaypal');
+        const selectBank = document.getElementById('selectBank');
+        const paypalForm = document.getElementById('paypalForm');
+        const bankForm = document.getElementById('bankForm');
+
+        // Application State
         let cart = [];
-        let userType = null; // 'customer', 'seller', 'developer'
+        let userType = null; // 'customer', 'seller'
+        let sellerPlan = 'free'; // 'free', 'basic', 'pro'
+        let sellerServices = [];
+        let sellerServicesLimit = 3;
+        let paymentAccountLinked = false;
+        let sellerEarnings = 0;
 
         // Event Listeners
         userIcon.addEventListener('click', () => {
             loginModal.style.display = 'flex';
         });
 
-        adminIcon.addEventListener('click', () => {
-            adminDashboard.style.display = 'block';
-        });
-
         sellerIcon.addEventListener('click', () => {
             sellerDashboard.style.display = 'block';
+            updateSellerDashboard();
         });
 
         cartIcon.addEventListener('click', () => {
@@ -1806,9 +1994,9 @@
                 registerModal.style.display = 'none';
                 sellerRegisterModal.style.display = 'none';
                 createServiceModal.style.display = 'none';
+                planPaymentModal.style.display = 'none';
                 paymentModal.style.display = 'none';
                 cartModal.style.display = 'none';
-                adminDashboard.style.display = 'none';
                 sellerDashboard.style.display = 'none';
             });
         });
@@ -1817,28 +2005,15 @@
         customerLoginBtn.addEventListener('click', () => {
             customerLoginBtn.classList.add('active');
             sellerLoginBtn.classList.remove('active');
-            developerLoginBtn.classList.remove('active');
             customerLoginForm.style.display = 'block';
             sellerLoginForm.style.display = 'none';
-            developerLoginForm.style.display = 'none';
         });
 
         sellerLoginBtn.addEventListener('click', () => {
             sellerLoginBtn.classList.add('active');
             customerLoginBtn.classList.remove('active');
-            developerLoginBtn.classList.remove('active');
             sellerLoginForm.style.display = 'block';
             customerLoginForm.style.display = 'none';
-            developerLoginForm.style.display = 'none';
-        });
-
-        developerLoginBtn.addEventListener('click', () => {
-            developerLoginBtn.classList.add('active');
-            customerLoginBtn.classList.remove('active');
-            sellerLoginBtn.classList.remove('active');
-            developerLoginForm.style.display = 'block';
-            customerLoginForm.style.display = 'none';
-            sellerLoginForm.style.display = 'none';
         });
 
         showRegister.addEventListener('click', (e) => {
@@ -1851,7 +2026,6 @@
             e.preventDefault();
             registerModal.style.display = 'none';
             loginModal.style.display = 'flex';
-            // Show customer login by default
             customerLoginBtn.click();
         });
 
@@ -1859,6 +2033,7 @@
             e.preventDefault();
             loginModal.style.display = 'none';
             sellerRegisterModal.style.display = 'flex';
+            resetSellerRegistration();
         });
 
         showSellerLogin.addEventListener('click', (e) => {
@@ -1870,6 +2045,7 @@
 
         createServiceBtn.addEventListener('click', () => {
             if (userType === 'seller') {
+                checkServiceLimit();
                 createServiceModal.style.display = 'flex';
             } else {
                 alert('Please login as a seller to create services');
@@ -1878,13 +2054,148 @@
             }
         });
 
-        sendVerification.addEventListener('click', (e) => {
-            e.preventDefault();
-            // Simulate sending verification code
-            devSuccessMessage.style.display = 'block';
-            setTimeout(() => {
-                alert('Verification code has been sent to techaxiom0@gmail.com');
-            }, 1000);
+        createServiceDashboardBtn.addEventListener('click', () => {
+            checkServiceLimit();
+            createServiceModal.style.display = 'flex';
+            sellerDashboard.style.display = 'none';
+        });
+
+        upgradePlanBtn.addEventListener('click', () => {
+            sellerDashboard.style.display = 'none';
+            // Scroll to pricing section
+            document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        freePlanBtn.addEventListener('click', () => {
+            if (userType === 'seller') {
+                sellerPlan = 'free';
+                sellerServicesLimit = 3;
+                updateSellerDashboard();
+                alert('You are now on the Free plan. You can create up to 3 services.');
+            } else {
+                alert('Please register as a seller first');
+                sellerRegisterModal.style.display = 'flex';
+            }
+        });
+
+        basicPlanBtn.addEventListener('click', () => {
+            if (userType === 'seller') {
+                document.getElementById('planPaymentTitle').textContent = 'Upgrade to Basic Plan';
+                document.getElementById('planPaymentAmount').textContent = '1';
+                planPaymentModal.style.display = 'flex';
+            } else {
+                alert('Please register as a seller first');
+                sellerRegisterModal.style.display = 'flex';
+            }
+        });
+
+        proPlanBtn.addEventListener('click', () => {
+            if (userType === 'seller') {
+                document.getElementById('planPaymentTitle').textContent = 'Upgrade to Professional Plan';
+                document.getElementById('planPaymentAmount').textContent = '5';
+                planPaymentModal.style.display = 'flex';
+            } else {
+                alert('Please register as a seller first');
+                sellerRegisterModal.style.display = 'flex';
+            }
+        });
+
+        upgradeFromLimit.addEventListener('click', () => {
+            createServiceModal.style.display = 'none';
+            // Scroll to pricing section
+            document.getElementById('pricing').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        managePaymentAccount.addEventListener('click', () => {
+            alert('Payment account management would open here. In a real application, this would allow sellers to add or update their PayPal or bank account information.');
+        });
+
+        withdrawEarnings.addEventListener('click', () => {
+            if (!paymentAccountLinked) {
+                alert('Please link a payment account first to withdraw earnings');
+                return;
+            }
+            if (sellerEarnings === 0) {
+                alert('You have no earnings available for withdrawal');
+                return;
+            }
+            alert(`Withdrawal request for $${sellerEarnings} has been submitted. Funds will be transferred within 3-5 business days.`);
+            sellerEarnings = 0;
+            updateSellerDashboard();
+        });
+
+        // Seller Registration Steps
+        nextToStep2.addEventListener('click', () => {
+            const name = document.getElementById('sellerRegisterName').value;
+            const email = document.getElementById('sellerRegisterEmail').value;
+            const password = document.getElementById('sellerRegisterPassword').value;
+            const confirm = document.getElementById('sellerRegisterConfirm').value;
+            const skills = document.getElementById('sellerSkills').value;
+            
+            if (!name || !email || !password || !confirm || !skills) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirm) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            sellerRegisterFormStep1.style.display = 'none';
+            sellerRegisterFormStep2.style.display = 'block';
+            step1.classList.remove('active');
+            step2.classList.add('active');
+        });
+
+        nextToStep3.addEventListener('click', () => {
+            const idType = document.getElementById('idType').value;
+            const idNumber = document.getElementById('idNumber').value;
+            const idFront = document.getElementById('idFront').value;
+            const idBack = document.getElementById('idBack').value;
+            const selfiePhoto = document.getElementById('selfiePhoto').value;
+            
+            if (!idType || !idNumber || !idFront || !idBack || !selfiePhoto) {
+                alert('Please complete all verification steps');
+                return;
+            }
+            
+            // In a real app, this would upload documents to a server
+            // For demo, we'll just simulate the process
+            alert('Verification documents uploaded successfully. They will be reviewed within 24 hours.');
+            
+            sellerRegisterFormStep2.style.display = 'none';
+            sellerRegisterFormStep3.style.display = 'block';
+            step2.classList.remove('active');
+            step3.classList.add('active');
+        });
+
+        backToStep1.addEventListener('click', () => {
+            sellerRegisterFormStep2.style.display = 'none';
+            sellerRegisterFormStep1.style.display = 'block';
+            step2.classList.remove('active');
+            step1.classList.add('active');
+        });
+
+        backToStep2.addEventListener('click', () => {
+            sellerRegisterFormStep3.style.display = 'none';
+            sellerRegisterFormStep2.style.display = 'block';
+            step3.classList.remove('active');
+            step2.classList.add('active');
+        });
+
+        selectPaypal.addEventListener('click', () => {
+            paypalForm.style.display = 'block';
+            bankForm.style.display = 'none';
+            selectPaypal.classList.add('active');
+            selectBank.classList.remove('active');
+        });
+
+        selectBank.addEventListener('click', () => {
+            bankForm.style.display = 'block';
+            paypalForm.style.display = 'none';
+            selectBank.classList.add('active');
+            selectPaypal.classList.remove('active');
         });
 
         // Add to Cart functionality
@@ -1909,7 +2220,7 @@
             updatePaymentTotal();
         });
 
-        // Complete payment
+        // Complete payment for services
         completePayment.addEventListener('click', () => {
             // Validate payment form
             const cardName = document.getElementById('cardName').value;
@@ -1925,9 +2236,47 @@
             
             // Simulate payment processing
             alert('Payment processed successfully! Thank you for your purchase.');
+            
+            // In a real app, this would distribute earnings to sellers
+            cart.forEach(item => {
+                // Simulate adding earnings to sellers
+                console.log(`Earnings sent to seller for service: ${item.name}`);
+            });
+            
             cart = [];
             updateCart();
             paymentModal.style.display = 'none';
+        });
+
+        // Complete payment for plan upgrade
+        completePlanPayment.addEventListener('click', () => {
+            // Validate payment form
+            const cardName = document.getElementById('planCardName').value;
+            const cardNumber = document.getElementById('planCardNumber').value;
+            const cardExpiry = document.getElementById('planCardExpiry').value;
+            const cardCvc = document.getElementById('planCardCvc').value;
+            const billingAddress = document.getElementById('planBillingAddress').value;
+            
+            if (!cardName || !cardNumber || !cardExpiry || !cardCvc || !billingAddress) {
+                alert('Please fill in all payment details');
+                return;
+            }
+            
+            // Determine which plan was selected
+            const planAmount = document.getElementById('planPaymentAmount').textContent;
+            if (planAmount === '1') {
+                sellerPlan = 'basic';
+                sellerServicesLimit = 10;
+            } else if (planAmount === '5') {
+                sellerPlan = 'pro';
+                sellerServicesLimit = 999; // Unlimited
+            }
+            
+            // Simulate payment processing
+            alert('Payment processed successfully! Your plan has been upgraded.');
+            
+            updateSellerDashboard();
+            planPaymentModal.style.display = 'none';
         });
 
         // Customer login form
@@ -1960,57 +2309,83 @@
                 sellerIcon.style.display = 'block';
                 loginModal.style.display = 'none';
                 sellerDashboard.style.display = 'block';
+                updateSellerDashboard();
                 alert('Welcome back, Seller!');
             } else {
                 alert('Please enter valid credentials');
             }
         });
 
-        // Developer login form
-        developerLoginForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const email = document.getElementById('devEmail').value;
-            const password = document.getElementById('devPassword').value;
-            const code = document.getElementById('devCode').value;
-            
-            // Check if it's the developer account
-            if (email === 'techaxiom0@gmail.com' && password === 'dev123' && code === '123456') {
-                userType = 'developer';
-                userIcon.style.display = 'none';
-                adminIcon.style.display = 'block';
-                loginModal.style.display = 'none';
-                adminDashboard.style.display = 'block';
-                alert('Welcome back, Developer!');
-            } else {
-                alert('Invalid credentials or verification code');
-            }
-        });
-
         // Seller registration form
-        document.getElementById('sellerRegisterForm').addEventListener('submit', (e) => {
+        document.getElementById('sellerRegisterFormStep3').addEventListener('submit', (e) => {
             e.preventDefault();
-            const name = document.getElementById('sellerRegisterName').value;
-            const email = document.getElementById('sellerRegisterEmail').value;
-            const password = document.getElementById('sellerRegisterPassword').value;
-            const confirm = document.getElementById('sellerRegisterConfirm').value;
-            const skills = document.getElementById('sellerSkills').value;
             
-            if (password !== confirm) {
-                alert('Passwords do not match');
+            // Get payment method details
+            let paymentMethod = '';
+            let paymentDetails = '';
+            
+            if (paypalForm.style.display !== 'none') {
+                const paypalEmail = document.getElementById('paypalEmail').value;
+                if (!paypalEmail) {
+                    alert('Please enter your PayPal email');
+                    return;
+                }
+                paymentMethod = 'PayPal';
+                paymentDetails = paypalEmail;
+            } else if (bankForm.style.display !== 'none') {
+                const bankName = document.getElementById('bankName').value;
+                const accountNumber = document.getElementById('accountNumber').value;
+                const routingNumber = document.getElementById('routingNumber').value;
+                
+                if (!bankName || !accountNumber || !routingNumber) {
+                    alert('Please fill in all bank details');
+                    return;
+                }
+                paymentMethod = 'Bank Account';
+                paymentDetails = `${bankName} - ${accountNumber}`;
+            } else {
+                alert('Please select a payment method');
                 return;
             }
             
+            // Complete registration
             userType = 'seller';
+            paymentAccountLinked = true;
             userIcon.style.display = 'none';
             sellerIcon.style.display = 'block';
             sellerRegisterModal.style.display = 'none';
             sellerDashboard.style.display = 'block';
-            alert(`Welcome ${name}! Your seller account has been created successfully.`);
+            
+            // Send verification data to email (simulated)
+            const sellerData = {
+                name: document.getElementById('sellerRegisterName').value,
+                email: document.getElementById('sellerRegisterEmail').value,
+                skills: document.getElementById('sellerSkills').value,
+                idType: document.getElementById('idType').value,
+                idNumber: document.getElementById('idNumber').value,
+                paymentMethod: paymentMethod,
+                paymentDetails: paymentDetails,
+                timestamp: new Date().toISOString()
+            };
+            
+            // In a real app, this would send data to a server
+            console.log('Seller verification data sent to techaxiom0@gmail.com:', sellerData);
+            
+            alert('Registration completed successfully! Your account is now active. Verification data has been sent to admin.');
+            updateSellerDashboard();
         });
 
         // Create service form
         createServiceForm.addEventListener('submit', (e) => {
             e.preventDefault();
+            
+            // Check service limit for free plan
+            if (sellerPlan === 'free' && sellerServices.length >= sellerServicesLimit) {
+                alert('You have reached your service limit with the Free plan. Please upgrade to create more services.');
+                planLimitWarning.style.display = 'block';
+                return;
+            }
+            
             const title = document.getElementById('serviceTitle').value;
             const category = document.getElementById('serviceCategory').value;
             const description = document.getElementById('serviceDescription').value;
@@ -2018,23 +2393,27 @@
             const delivery = document.getElementById('serviceDelivery').value;
             const revisions = document.getElementById('serviceRevisions').value;
             
-            // Add service to the seller dashboard
-            const sellerServiceList = document.getElementById('sellerServiceList');
-            const serviceItem = document.createElement('div');
-            serviceItem.className = 'service-item';
-            serviceItem.innerHTML = `
-                <h4>${title}</h4>
-                <p>${description}</p>
-                <div class="service-actions">
-                    <button class="btn btn-seller">Edit</button>
-                    <button class="btn btn-outline">View Orders</button>
-                </div>
-            `;
-            sellerServiceList.appendChild(serviceItem);
+            // Add service to seller's list
+            const service = {
+                id: Date.now(),
+                title: title,
+                category: category,
+                description: description,
+                price: price,
+                delivery: delivery,
+                revisions: revisions,
+                createdAt: new Date().toISOString()
+            };
+            
+            sellerServices.push(service);
             
             // Reset form
             createServiceForm.reset();
             createServiceModal.style.display = 'none';
+            
+            // Update dashboard
+            updateSellerDashboard();
+            
             alert('Service created successfully!');
         });
 
@@ -2057,7 +2436,63 @@
             alert(`Welcome ${name}! Your account has been created successfully.`);
         });
 
-        // Cart Functions
+        // Functions
+        function resetSellerRegistration() {
+            sellerRegisterFormStep1.style.display = 'block';
+            sellerRegisterFormStep2.style.display = 'none';
+            sellerRegisterFormStep3.style.display = 'none';
+            step1.classList.add('active');
+            step2.classList.remove('active');
+            step3.classList.remove('active');
+            paypalForm.style.display = 'none';
+            bankForm.style.display = 'none';
+            selectPaypal.classList.remove('active');
+            selectBank.classList.remove('active');
+        }
+
+        function checkServiceLimit() {
+            if (sellerPlan === 'free' && sellerServices.length >= sellerServicesLimit) {
+                planLimitWarning.style.display = 'block';
+                createServiceForm.style.display = 'none';
+            } else {
+                planLimitWarning.style.display = 'none';
+                createServiceForm.style.display = 'block';
+            }
+        }
+
+        function updateSellerDashboard() {
+            // Update plan info
+            currentPlan.textContent = sellerPlan.charAt(0).toUpperCase() + sellerPlan.slice(1);
+            servicesCount.textContent = sellerServices.length;
+            servicesLimit.textContent = sellerServicesLimit;
+            
+            // Update payment account status
+            paymentAccountStatus.textContent = paymentAccountLinked ? 
+                'Payment account linked' : 'No payment account linked';
+            paymentAccountStatus.style.color = paymentAccountLinked ? 'green' : 'red';
+            
+            // Update services list
+            sellerServiceList.innerHTML = '';
+            sellerServices.forEach(service => {
+                const serviceItem = document.createElement('div');
+                serviceItem.className = 'service-item';
+                serviceItem.innerHTML = `
+                    <h4>${service.title}</h4>
+                    <p>${service.description}</p>
+                    <p><strong>Price: $${service.price}</strong> | Delivery: ${service.delivery} days</p>
+                    <div class="service-actions">
+                        <button class="btn btn-seller">Edit</button>
+                        <button class="btn btn-outline">View Orders</button>
+                    </div>
+                `;
+                sellerServiceList.appendChild(serviceItem);
+            });
+            
+            // Update earnings
+            document.getElementById('totalEarnings').textContent = sellerEarnings;
+            document.getElementById('availableEarnings').textContent = sellerEarnings;
+        }
+
         function addToCart(id, name, price) {
             const existingItem = cart.find(item => item.id === id);
             
@@ -2188,6 +2623,9 @@
             }
             if (e.target === createServiceModal) {
                 createServiceModal.style.display = 'none';
+            }
+            if (e.target === planPaymentModal) {
+                planPaymentModal.style.display = 'none';
             }
             if (e.target === paymentModal) {
                 paymentModal.style.display = 'none';
