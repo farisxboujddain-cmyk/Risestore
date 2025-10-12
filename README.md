@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rise Store - Digital Products & Services Marketplace</title>
+    <title>Rise Store - Digital Marketplace</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
@@ -13,6 +13,9 @@
             --dark-color: #1A535C;
             --light-color: #F7FFF7;
             --gradient: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+            --admin-color: #9B59B6;
+            --payment-color: #27ae60;
+            --seller-color: #3498db;
         }
         
         * {
@@ -102,14 +105,22 @@
             gap: 15px;
         }
         
-        .cart-icon, .user-icon {
+        .cart-icon, .user-icon, .admin-icon, .seller-icon {
             position: relative;
             cursor: pointer;
             transition: transform 0.3s;
         }
         
-        .cart-icon:hover, .user-icon:hover {
+        .cart-icon:hover, .user-icon:hover, .admin-icon:hover, .seller-icon:hover {
             transform: scale(1.1);
+        }
+        
+        .admin-icon {
+            color: var(--admin-color);
+        }
+        
+        .seller-icon {
+            color: var(--seller-color);
         }
         
         .cart-count {
@@ -126,6 +137,15 @@
             align-items: center;
             font-size: 0.8rem;
             font-weight: bold;
+        }
+        
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
         }
         
         .btn {
@@ -157,6 +177,37 @@
         .btn-outline:hover {
             background-color: var(--accent-color);
             color: var(--dark-color);
+        }
+        
+        .btn-admin {
+            background-color: var(--admin-color);
+            color: white;
+        }
+        
+        .btn-admin:hover {
+            background-color: #8e44ad;
+        }
+        
+        .btn-seller {
+            background-color: var(--seller-color);
+            color: white;
+        }
+        
+        .btn-seller:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-payment {
+            background-color: var(--payment-color);
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+        
+        .btn-payment:hover {
+            background-color: #219653;
         }
         
         /* Hero Section */
@@ -224,79 +275,47 @@
             margin: 1.5rem auto 0;
         }
         
-        /* Products Grid */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-        
-        .product-card {
-            background-color: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s;
-            position: relative;
-        }
-        
-        .product-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-        }
-        
-        .product-card:before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: var(--gradient);
-        }
-        
-        .product-img {
-            height: 200px;
-            background: var(--gradient);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-        }
-        
-        .product-info {
-            padding: 1.5rem;
-        }
-        
-        .product-info h3 {
-            margin-bottom: 0.5rem;
-            font-size: 1.3rem;
-            color: var(--dark-color);
-        }
-        
-        .product-info p {
-            color: #777;
-            margin-bottom: 1rem;
-            font-size: 0.95rem;
-        }
-        
-        .product-price {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .price {
-            font-weight: bold;
-            color: var(--primary-color);
-            font-size: 1.3rem;
-        }
-        
-        /* Services Section */
-        .services {
+        /* Categories Section */
+        .categories {
             background-color: var(--light-color);
         }
         
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .category-card {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .category-card h3 {
+            color: var(--dark-color);
+            font-size: 1.2rem;
+        }
+        
+        /* Services Grid */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -305,13 +324,16 @@
         
         .service-card {
             background-color: white;
-            padding: 2.5rem 2rem;
             border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-            text-align: center;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
             transition: all 0.3s;
             position: relative;
-            overflow: hidden;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
         }
         
         .service-card:before {
@@ -324,13 +346,131 @@
             background: var(--gradient);
         }
         
-        .service-card:hover {
+        .service-img {
+            height: 180px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .service-info {
+            padding: 1.5rem;
+        }
+        
+        .seller-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .seller-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--seller-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .seller-details h4 {
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+        
+        .seller-details .rating {
+            color: var(--accent-color);
+            font-size: 0.9rem;
+        }
+        
+        .service-info h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+            color: var(--dark-color);
+        }
+        
+        .service-info p {
+            color: #777;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .service-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        .service-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+        
+        /* Pricing Plans */
+        .pricing {
+            background-color: var(--light-color);
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid var(--accent-color);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card:hover {
             transform: translateY(-8px);
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
         }
         
-        .service-icon {
-            font-size: 3.5rem;
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-8px);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent-color);
+            color: var(--dark-color);
+            padding: 0.5rem 1.5rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border-radius: 0 0 0 12px;
+        }
+        
+        .plan-icon {
+            font-size: 3rem;
             margin-bottom: 1.5rem;
             background: var(--gradient);
             -webkit-background-clip: text;
@@ -338,49 +478,98 @@
             color: transparent;
         }
         
-        .service-card h3 {
+        .pricing-card h3 {
             margin-bottom: 1rem;
             color: var(--dark-color);
-            font-size: 1.4rem;
+            font-size: 1.5rem;
         }
         
-        .service-card p {
-            color: #777;
+        .price-amount {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
             margin-bottom: 1.5rem;
+        }
+        
+        .price-amount span {
+            font-size: 1rem;
+            color: #777;
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        
+        .plan-features li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .plan-features li i {
+            color: var(--secondary-color);
+        }
+        
+        /* User Services Section */
+        .user-services {
+            background: var(--gradient);
+            color: white;
+        }
+        
+        .user-services .section-title h2 {
+            color: white;
+        }
+        
+        .user-services .section-title h2:after {
+            background: white;
+        }
+        
+        .user-services .section-title p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .payment-method {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .payment-method:hover {
+            transform: translateY(-5px);
+        }
+        
+        .payment-icon {
+            font-size: 2.5rem;
+            color: var(--dark-color);
         }
         
         /* Employment Section */
         .employment {
             text-align: center;
-            background: var(--gradient);
-            color: white;
-        }
-        
-        .employment .section-title h2 {
-            color: white;
-        }
-        
-        .employment .section-title h2:after {
-            background: white;
-        }
-        
-        .employment .section-title p {
-            color: rgba(255, 255, 255, 0.9);
         }
         
         .employment p {
             max-width: 700px;
             margin: 0 auto 2rem;
-            color: rgba(255, 255, 255, 0.9);
-        }
-        
-        .employment .btn {
-            background-color: white;
-            color: var(--dark-color);
-        }
-        
-        .employment .btn:hover {
-            background-color: var(--accent-color);
+            color: #777;
         }
         
         /* Footer */
@@ -527,7 +716,7 @@
             color: var(--dark-color);
         }
         
-        .form-group input {
+        .form-group input, .form-group textarea, .form-group select {
             width: 100%;
             padding: 0.8rem 1rem;
             border: 1px solid #ddd;
@@ -536,7 +725,7 @@
             transition: border 0.3s;
         }
         
-        .form-group input:focus {
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
             border-color: var(--secondary-color);
             outline: none;
         }
@@ -552,6 +741,38 @@
             color: var(--primary-color);
             text-decoration: none;
             font-weight: 500;
+        }
+        
+        /* Payment Form */
+        .payment-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .card-element {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .card-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .card-row .form-group {
+            flex: 1;
+        }
+        
+        .payment-security {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 1rem;
+            color: #777;
+            font-size: 0.9rem;
         }
         
         /* Shopping Cart */
@@ -651,6 +872,125 @@
             color: var(--dark-color);
         }
         
+        /* Admin Dashboard */
+        .admin-dashboard, .seller-dashboard {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            max-width: 800px;
+            height: 100%;
+            background-color: white;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            color: white;
+        }
+        
+        .admin-dashboard .dashboard-header {
+            background: var(--admin-color);
+        }
+        
+        .seller-dashboard .dashboard-header {
+            background: var(--seller-color);
+        }
+        
+        .dashboard-content {
+            padding: 1.5rem;
+        }
+        
+        .dashboard-section {
+            margin-bottom: 2.5rem;
+        }
+        
+        .dashboard-section h3 {
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+            border-bottom: 2px solid var(--admin-color);
+            padding-bottom: 0.5rem;
+        }
+        
+        .seller-dashboard .dashboard-section h3 {
+            border-bottom-color: var(--seller-color);
+        }
+        
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .service-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--admin-color);
+        }
+        
+        .seller-dashboard .service-item {
+            border-left-color: var(--seller-color);
+        }
+        
+        .service-item h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+        
+        .service-item p {
+            color: #777;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .service-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Success Message */
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #c3e6cb;
+        }
+        
+        /* Login Options */
+        .login-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .login-option-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .login-option-btn.active {
+            border-color: var(--primary-color);
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
         /* Responsive */
         @media (max-width: 768px) {
             .header-content {
@@ -683,6 +1023,27 @@
             .section-title h2 {
                 font-size: 2rem;
             }
+            
+            .card-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .login-options {
+                flex-direction: column;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+            
+            .pricing-card.popular:hover {
+                transform: translateY(-8px);
+            }
         }
     </style>
 </head>
@@ -698,14 +1059,21 @@
                 <nav>
                     <ul>
                         <li><a href="#home">Home</a></li>
-                        <li><a href="#products">Products</a></li>
+                        <li><a href="#categories">Categories</a></li>
                         <li><a href="#services">Services</a></li>
-                        <li><a href="#employment">Employment</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#user-services">Sell Services</a></li>
                     </ul>
                 </nav>
                 <div class="header-actions">
                     <div class="user-icon" id="userIcon">
                         <i class="fas fa-user"></i>
+                    </div>
+                    <div class="admin-icon" id="adminIcon" style="display: none;">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="seller-icon" id="sellerIcon" style="display: none;">
+                        <i class="fas fa-store"></i>
                     </div>
                     <div class="cart-icon" id="cartIcon">
                         <i class="fas fa-shopping-cart"></i>
@@ -719,136 +1087,289 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="container">
-            <h1>Welcome to Rise Store</h1>
-            <p>Your premier destination for digital products, services, and innovative solutions. Discover e-books, reports, custom websites, and more.</p>
+            <h1>Find The Perfect Digital Services</h1>
+            <p>Connect with skilled freelancers to complete your projects. From web development to graphic design, find the right service for your needs.</p>
             <div class="hero-btns">
-                <a href="#products" class="btn">Explore Products</a>
-                <a href="#services" class="btn btn-outline">Our Services</a>
+                <a href="#services" class="btn">Explore Services</a>
+                <a href="#user-services" class="btn btn-outline">Become a Seller</a>
             </div>
         </div>
     </section>
 
-    <!-- Products Section -->
-    <section class="section" id="products">
+    <!-- Categories Section -->
+    <section class="section categories" id="categories">
         <div class="container">
             <div class="section-title">
-                <h2>Digital Products</h2>
-                <p>Explore our collection of premium e-books, reports, and digital resources</p>
+                <h2>Popular Categories</h2>
+                <p>Browse services by category to find exactly what you need</p>
             </div>
-            <div class="products-grid">
-                <!-- Product 1 -->
-                <div class="product-card">
-                    <div class="product-img">
-                        <i class="fas fa-book fa-3x"></i>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-code"></i>
                     </div>
-                    <div class="product-info">
-                        <h3>Web Development Guide</h3>
-                        <p>Complete guide to modern web development with practical examples.</p>
-                        <div class="product-price">
-                            <span class="price">$24.99</span>
-                            <button class="btn btn-outline add-to-cart" data-id="1" data-name="Web Development Guide" data-price="24.99">Add to Cart</button>
-                        </div>
-                    </div>
+                    <h3>Web Development</h3>
                 </div>
-                
-                <!-- Product 2 -->
-                <div class="product-card">
-                    <div class="product-img">
-                        <i class="fas fa-chart-bar fa-3x"></i>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-paint-brush"></i>
                     </div>
-                    <div class="product-info">
-                        <h3>Market Analysis Report</h3>
-                        <p>In-depth analysis of current digital market trends and predictions.</p>
-                        <div class="product-price">
-                            <span class="price">$19.99</span>
-                            <button class="btn btn-outline add-to-cart" data-id="2" data-name="Market Analysis Report" data-price="19.99">Add to Cart</button>
-                        </div>
-                    </div>
+                    <h3>Graphic Design</h3>
                 </div>
-                
-                <!-- Product 3 -->
-                <div class="product-card">
-                    <div class="product-img">
-                        <i class="fas fa-mobile-alt fa-3x"></i>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-pen-nib"></i>
                     </div>
-                    <div class="product-info">
-                        <h3>Mobile App Design</h3>
-                        <p>UI/UX design principles for creating engaging mobile applications.</p>
-                        <div class="product-price">
-                            <span class="price">$29.99</span>
-                            <button class="btn btn-outline add-to-cart" data-id="3" data-name="Mobile App Design" data-price="29.99">Add to Cart</button>
-                        </div>
-                    </div>
+                    <h3>Content Writing</h3>
                 </div>
-                
-                <!-- Product 4 -->
-                <div class="product-card">
-                    <div class="product-img">
-                        <i class="fas fa-shield-alt fa-3x"></i>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-chart-line"></i>
                     </div>
-                    <div class="product-info">
-                        <h3>Cybersecurity Essentials</h3>
-                        <p>Protect your digital assets with these security best practices.</p>
-                        <div class="product-price">
-                            <span class="price">$34.99</span>
-                            <button class="btn btn-outline add-to-cart" data-id="4" data-name="Cybersecurity Essentials" data-price="34.99">Add to Cart</button>
-                        </div>
+                    <h3>Digital Marketing</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-video"></i>
                     </div>
+                    <h3>Video Editing</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>App Development</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Social Media</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>SEO</h3>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Services Section -->
-    <section class="section services" id="services">
+    <section class="section" id="services">
         <div class="container">
             <div class="section-title">
-                <h2>Our Services</h2>
-                <p>Professional services to help grow your digital presence</p>
+                <h2>Popular Services</h2>
+                <p>Discover the most in-demand services from our talented sellers</p>
             </div>
             <div class="services-grid">
                 <!-- Service 1 -->
                 <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-shopping-cart"></i>
+                    <div class="service-img">
+                        <i class="fas fa-laptop-code fa-3x"></i>
                     </div>
-                    <h3>Small Online Store</h3>
-                    <p>Get your own professional online store with payment integration and inventory management.</p>
-                    <a href="mailto:risetech744@gmail.com" class="btn">Contact Us</a>
+                    <div class="service-info">
+                        <div class="seller-info">
+                            <div class="seller-avatar">JD</div>
+                            <div class="seller-details">
+                                <h4>John Designer</h4>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span>4.5 (128)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <h3>Professional Website Design</h3>
+                        <p>I will design a modern, responsive website that converts visitors into customers.</p>
+                        <div class="service-meta">
+                            <span><i class="fas fa-clock"></i> 3 Days Delivery</span>
+                            <span><i class="fas fa-sync-alt"></i> Unlimited Revisions</span>
+                        </div>
+                        <div class="service-price">
+                            <span class="price">$45</span>
+                            <button class="btn btn-outline add-to-cart" data-id="1" data-name="Professional Website Design" data-price="45">Add to Cart</button>
+                        </div>
+                    </div>
                 </div>
                 
                 <!-- Service 2 -->
                 <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-laptop-code"></i>
+                    <div class="service-img">
+                        <i class="fas fa-pen-nib fa-3x"></i>
                     </div>
-                    <h3>Portfolio Website</h3>
-                    <p>Showcase your work with a custom portfolio website designed to impress clients.</p>
-                    <a href="mailto:risetech744@gmail.com" class="btn">Contact Us</a>
+                    <div class="service-info">
+                        <div class="seller-info">
+                            <div class="seller-avatar">CW</div>
+                            <div class="seller-details">
+                                <h4>Content Writer</h4>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span>4.0 (96)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <h3>SEO Blog Articles</h3>
+                        <p>I will write engaging, SEO-optimized blog articles that rank on Google.</p>
+                        <div class="service-meta">
+                            <span><i class="fas fa-clock"></i> 2 Days Delivery</span>
+                            <span><i class="fas fa-sync-alt"></i> 2 Revisions</span>
+                        </div>
+                        <div class="service-price">
+                            <span class="price">$25</span>
+                            <button class="btn btn-outline add-to-cart" data-id="2" data-name="SEO Blog Articles" data-price="25">Add to Cart</button>
+                        </div>
+                    </div>
                 </div>
                 
                 <!-- Service 3 -->
                 <div class="service-card">
-                    <div class="service-icon">
-                        <i class="fas fa-digital-tachograph"></i>
+                    <div class="service-img">
+                        <i class="fas fa-video fa-3x"></i>
                     </div>
-                    <h3>Digital Products</h3>
-                    <p>Sell your digital products with our secure platform and easy delivery system.</p>
-                    <a href="mailto:risetech744@gmail.com" class="btn">Contact Us</a>
+                    <div class="service-info">
+                        <div class="seller-info">
+                            <div class="seller-avatar">VE</div>
+                            <div class="seller-details">
+                                <h4>Video Editor Pro</h4>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>5.0 (204)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <h3>YouTube Video Editing</h3>
+                        <p>I will edit your YouTube videos with transitions, effects, and professional color grading.</p>
+                        <div class="service-meta">
+                            <span><i class="fas fa-clock"></i> 5 Days Delivery</span>
+                            <span><i class="fas fa-sync-alt"></i> 3 Revisions</span>
+                        </div>
+                        <div class="service-price">
+                            <span class="price">$60</span>
+                            <button class="btn btn-outline add-to-cart" data-id="3" data-name="YouTube Video Editing" data-price="60">Add to Cart</button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Employment Section -->
-    <section class="section employment" id="employment">
+    <!-- Pricing Plans -->
+    <section class="section pricing" id="pricing">
         <div class="container">
             <div class="section-title">
-                <h2>Join Our Team</h2>
-                <p>We're always looking for talented individuals to join our growing team</p>
+                <h2>Choose Your Plan</h2>
+                <p>Select the perfect plan to boost your visibility and sales</p>
             </div>
-            <p>If you're passionate about digital products, web development, or customer service, we'd love to hear from you. Send your resume and portfolio to our hiring team.</p>
-            <a href="mailto:techaxiom0@gmail.com" class="btn">Apply Now</a>
+            <div class="pricing-grid">
+                <!-- Free Plan -->
+                <div class="pricing-card">
+                    <div class="plan-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Free</h3>
+                    <div class="price-amount">$0 <span>/month</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Create up to 3 service listings</li>
+                        <li><i class="fas fa-check"></i> Basic seller profile</li>
+                        <li><i class="fas fa-check"></i> Standard visibility in search</li>
+                        <li><i class="fas fa-times"></i> <del>Priority customer support</del></li>
+                        <li><i class="fas fa-times"></i> <del>Advanced analytics</del></li>
+                    </ul>
+                    <button class="btn btn-outline">Get Started</button>
+                </div>
+                
+                <!-- Basic Plan -->
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="plan-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Basic</h3>
+                    <div class="price-amount">$1 <span>/month</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Create up to 10 service listings</li>
+                        <li><i class="fas fa-check"></i> Enhanced seller profile</li>
+                        <li><i class="fas fa-check"></i> Higher visibility in search</li>
+                        <li><i class="fas fa-check"></i> Priority customer support</li>
+                        <li><i class="fas fa-times"></i> <del>Advanced analytics</del></li>
+                    </ul>
+                    <button class="btn">Choose Plan</button>
+                </div>
+                
+                <!-- Pro Plan -->
+                <div class="pricing-card">
+                    <div class="plan-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Professional</h3>
+                    <div class="price-amount">$5 <span>/month</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Unlimited service listings</li>
+                        <li><i class="fas fa-check"></i> Premium seller profile</li>
+                        <li><i class="fas fa-check"></i> Highest visibility in search</li>
+                        <li><i class="fas fa-check"></i> 24/7 priority support</li>
+                        <li><i class="fas fa-check"></i> Advanced analytics dashboard</li>
+                    </ul>
+                    <button class="btn">Choose Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Services Section -->
+    <section class="section user-services" id="user-services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Become a Seller</h2>
+                <p>Start selling your services and grow your business</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <i class="fas fa-plus-circle fa-3x"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Create Your Service</h3>
+                        <p>Set up your service with details, pricing, and delivery time. Showcase your skills to potential clients.</p>
+                        <button class="btn btn-seller" id="createServiceBtn">Create Service</button>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <i class="fas fa-chart-line fa-3x"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Grow Your Business</h3>
+                        <p>Use our tools to track performance, get insights, and optimize your services for better results.</p>
+                        <button class="btn btn-seller">View Analytics</button>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <i class="fas fa-users fa-3x"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Connect With Clients</h3>
+                        <p>Build relationships with clients, get reviews, and establish your reputation in the marketplace.</p>
+                        <button class="btn btn-seller">My Clients</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -858,7 +1379,7 @@
             <div class="footer-content">
                 <div class="footer-column">
                     <h3>Rise Store</h3>
-                    <p>Your premier destination for digital products and services. We help businesses and individuals thrive in the digital world.</p>
+                    <p>Your premier marketplace for digital services. Connect with talented freelancers and grow your business.</p>
                     <div class="social-links">
                         <a href="https://www.linkedin.com/in/fares-boujeddien-b28115384?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" title="LinkedIn">
                             <i class="fab fa-linkedin-in"></i>
@@ -872,9 +1393,10 @@
                     <h3>Quick Links</h3>
                     <ul>
                         <li><a href="#home">Home</a></li>
-                        <li><a href="#products">Products</a></li>
+                        <li><a href="#categories">Categories</a></li>
                         <li><a href="#services">Services</a></li>
-                        <li><a href="#employment">Employment</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#user-services">Become a Seller</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
@@ -903,22 +1425,70 @@
     <div class="modal" id="loginModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Login</h2>
+                <h2>Login to Rise Store</h2>
                 <button class="close-modal">&times;</button>
             </div>
-            <form id="loginForm">
+            
+            <div class="login-options">
+                <button class="login-option-btn active" id="customerLoginBtn">Customer Login</button>
+                <button class="login-option-btn" id="sellerLoginBtn">Seller Login</button>
+                <button class="login-option-btn" id="developerLoginBtn">Developer Login</button>
+            </div>
+            
+            <!-- Customer Login Form -->
+            <form id="customerLoginForm">
                 <div class="form-group">
-                    <label for="loginEmail">Email</label>
-                    <input type="email" id="loginEmail" required>
+                    <label for="customerEmail">Email</label>
+                    <input type="email" id="customerEmail" required>
                 </div>
                 <div class="form-group">
-                    <label for="loginPassword">Password</label>
-                    <input type="password" id="loginPassword" required>
+                    <label for="customerPassword">Password</label>
+                    <input type="password" id="customerPassword" required>
                 </div>
-                <button type="submit" class="btn" style="width: 100%;">Login</button>
+                <button type="submit" class="btn" style="width: 100%;">Login as Customer</button>
                 <div class="form-footer">
                     <a href="#">Forgot Password?</a>
                     <a href="#" id="showRegister">Create Account</a>
+                </div>
+            </form>
+            
+            <!-- Seller Login Form -->
+            <form id="sellerLoginForm" style="display: none;">
+                <div class="form-group">
+                    <label for="sellerEmail">Email</label>
+                    <input type="email" id="sellerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="sellerPassword">Password</label>
+                    <input type="password" id="sellerPassword" required>
+                </div>
+                <button type="submit" class="btn btn-seller" style="width: 100%;">Login as Seller</button>
+                <div class="form-footer">
+                    <a href="#">Forgot Password?</a>
+                    <a href="#" id="showSellerRegister">Become a Seller</a>
+                </div>
+            </form>
+            
+            <!-- Developer Login Form -->
+            <form id="developerLoginForm" style="display: none;">
+                <div class="success-message" id="devSuccessMessage" style="display: none;">
+                    Verification email sent to techaxiom0@gmail.com. Please check your inbox.
+                </div>
+                <div class="form-group">
+                    <label for="devEmail">Developer Email</label>
+                    <input type="email" id="devEmail" value="techaxiom0@gmail.com" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="devPassword">Password</label>
+                    <input type="password" id="devPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="devCode">Verification Code</label>
+                    <input type="text" id="devCode" placeholder="Enter code sent to your email">
+                </div>
+                <button type="submit" class="btn btn-admin" style="width: 100%;">Verify & Login</button>
+                <div class="form-footer">
+                    <a href="#" id="sendVerification">Send Verification Code</a>
                 </div>
             </form>
         </div>
@@ -928,7 +1498,7 @@
     <div class="modal" id="registerModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Create Account</h2>
+                <h2>Create Customer Account</h2>
                 <button class="close-modal">&times;</button>
             </div>
             <form id="registerForm">
@@ -948,11 +1518,146 @@
                     <label for="registerConfirm">Confirm Password</label>
                     <input type="password" id="registerConfirm" required>
                 </div>
-                <button type="submit" class="btn" style="width: 100%;">Register</button>
+                <button type="submit" class="btn" style="width: 100%;">Create Account</button>
                 <div class="form-footer">
                     <a href="#" id="showLogin">Already have an account?</a>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Seller Register Modal -->
+    <div class="modal" id="sellerRegisterModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Become a Seller</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="sellerRegisterForm">
+                <div class="form-group">
+                    <label for="sellerRegisterName">Full Name</label>
+                    <input type="text" id="sellerRegisterName" required>
+                </div>
+                <div class="form-group">
+                    <label for="sellerRegisterEmail">Email</label>
+                    <input type="email" id="sellerRegisterEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="sellerRegisterPassword">Password</label>
+                    <input type="password" id="sellerRegisterPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="sellerRegisterConfirm">Confirm Password</label>
+                    <input type="password" id="sellerRegisterConfirm" required>
+                </div>
+                <div class="form-group">
+                    <label for="sellerSkills">Your Skills</label>
+                    <input type="text" id="sellerSkills" placeholder="e.g. Web Design, Content Writing" required>
+                </div>
+                <button type="submit" class="btn btn-seller" style="width: 100%;">Become a Seller</button>
+                <div class="form-footer">
+                    <a href="#" id="showSellerLogin">Already a seller?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Service Modal -->
+    <div class="modal" id="createServiceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Service</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="createServiceForm">
+                <div class="form-group">
+                    <label for="serviceTitle">Service Title</label>
+                    <input type="text" id="serviceTitle" placeholder="e.g. Professional Logo Design" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceCategory">Category</label>
+                    <select id="serviceCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="web-development">Web Development</option>
+                        <option value="graphic-design">Graphic Design</option>
+                        <option value="content-writing">Content Writing</option>
+                        <option value="digital-marketing">Digital Marketing</option>
+                        <option value="video-editing">Video Editing</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="serviceDescription">Service Description</label>
+                    <textarea id="serviceDescription" rows="4" placeholder="Describe what you will deliver..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="servicePrice">Price ($)</label>
+                    <input type="number" id="servicePrice" min="5" max="1000" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceDelivery">Delivery Time (Days)</label>
+                    <input type="number" id="serviceDelivery" min="1" max="30" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceRevisions">Number of Revisions</label>
+                    <input type="number" id="serviceRevisions" min="0" max="10" required>
+                </div>
+                <button type="submit" class="btn btn-seller" style="width: 100%;">Create Service</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Complete Your Purchase</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="payment-form">
+                <div class="form-group">
+                    <label for="cardName">Name on Card</label>
+                    <input type="text" id="cardName" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                </div>
+                <div class="card-row">
+                    <div class="form-group">
+                        <label for="cardExpiry">Expiry Date</label>
+                        <input type="text" id="cardExpiry" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardCvc">CVC</label>
+                        <input type="text" id="cardCvc" placeholder="123" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="billingAddress">Billing Address</label>
+                    <input type="text" id="billingAddress" placeholder="123 Main St, City, Country" required>
+                </div>
+                
+                <div class="payment-security">
+                    <i class="fas fa-lock"></i>
+                    <span>Your payment information is secure and encrypted</span>
+                </div>
+                
+                <button type="button" class="btn btn-payment" id="completePayment">
+                    <i class="fas fa-lock"></i> Pay Now - $<span id="paymentTotal">0.00</span>
+                </button>
+                
+                <div class="payment-methods" style="margin-top: 1.5rem; justify-content: center;">
+                    <div class="payment-method" style="padding: 10px;">
+                        <i class="fab fa-cc-visa payment-icon"></i>
+                    </div>
+                    <div class="payment-method" style="padding: 10px;">
+                        <i class="fab fa-cc-mastercard payment-icon"></i>
+                    </div>
+                    <div class="payment-method" style="padding: 10px;">
+                        <i class="fab fa-cc-paypal payment-icon"></i>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -975,29 +1680,120 @@
         </div>
     </div>
 
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="adminDashboard">
+        <div class="dashboard-header">
+            <h2>Developer Dashboard</h2>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="dashboard-content">
+            <div class="dashboard-section">
+                <h3>Platform Statistics</h3>
+                <p>Total Users: 1,250 | Total Sellers: 320 | Total Services: 890</p>
+                <button class="btn btn-admin">View Full Analytics</button>
+            </div>
+            
+            <div class="dashboard-section">
+                <h3>Manage Services</h3>
+                <div class="service-list" id="adminServiceList">
+                    <!-- Services will be added dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Seller Dashboard -->
+    <div class="seller-dashboard" id="sellerDashboard">
+        <div class="dashboard-header">
+            <h2>Seller Dashboard</h2>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="dashboard-content">
+            <div class="dashboard-section">
+                <h3>My Services</h3>
+                <div class="service-list" id="sellerServiceList">
+                    <!-- Services will be added dynamically -->
+                    <div class="service-item">
+                        <h4>Professional Logo Design</h4>
+                        <p>I will design a unique and modern logo for your brand.</p>
+                        <div class="service-actions">
+                            <button class="btn btn-seller">Edit</button>
+                            <button class="btn btn-outline">View Orders</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-seller" style="margin-top: 1rem;">
+                    <i class="fas fa-plus"></i> Add New Service
+                </button>
+            </div>
+            
+            <div class="dashboard-section">
+                <h3>Recent Orders</h3>
+                <p>You have 3 pending orders and 12 completed orders.</p>
+                <button class="btn btn-outline">View All Orders</button>
+            </div>
+            
+            <div class="dashboard-section">
+                <h3>Earnings</h3>
+                <p>Total Earnings: $1,250 | This Month: $320</p>
+                <button class="btn btn-seller">Withdraw Funds</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // DOM Elements
         const userIcon = document.getElementById('userIcon');
+        const adminIcon = document.getElementById('adminIcon');
+        const sellerIcon = document.getElementById('sellerIcon');
         const cartIcon = document.getElementById('cartIcon');
         const loginModal = document.getElementById('loginModal');
         const registerModal = document.getElementById('registerModal');
+        const sellerRegisterModal = document.getElementById('sellerRegisterModal');
+        const createServiceModal = document.getElementById('createServiceModal');
+        const paymentModal = document.getElementById('paymentModal');
         const cartModal = document.getElementById('cartModal');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const sellerDashboard = document.getElementById('sellerDashboard');
         const closeModalButtons = document.querySelectorAll('.close-modal');
         const showRegister = document.getElementById('showRegister');
         const showLogin = document.getElementById('showLogin');
+        const showSellerRegister = document.getElementById('showSellerRegister');
+        const showSellerLogin = document.getElementById('showSellerLogin');
+        const sendVerification = document.getElementById('sendVerification');
+        const customerLoginBtn = document.getElementById('customerLoginBtn');
+        const sellerLoginBtn = document.getElementById('sellerLoginBtn');
+        const developerLoginBtn = document.getElementById('developerLoginBtn');
+        const customerLoginForm = document.getElementById('customerLoginForm');
+        const sellerLoginForm = document.getElementById('sellerLoginForm');
+        const developerLoginForm = document.getElementById('developerLoginForm');
+        const createServiceBtn = document.getElementById('createServiceBtn');
         const addToCartButtons = document.querySelectorAll('.add-to-cart');
         const cartItems = document.getElementById('cartItems');
         const cartTotal = document.getElementById('cartTotal');
+        const paymentTotal = document.getElementById('paymentTotal');
         const cartCount = document.querySelector('.cart-count');
         const emptyCartMessage = document.getElementById('emptyCartMessage');
         const checkoutBtn = document.getElementById('checkoutBtn');
+        const completePayment = document.getElementById('completePayment');
+        const devSuccessMessage = document.getElementById('devSuccessMessage');
+        const createServiceForm = document.getElementById('createServiceForm');
 
         // Cart data
         let cart = [];
+        let userType = null; // 'customer', 'seller', 'developer'
 
         // Event Listeners
         userIcon.addEventListener('click', () => {
             loginModal.style.display = 'flex';
+        });
+
+        adminIcon.addEventListener('click', () => {
+            adminDashboard.style.display = 'block';
+        });
+
+        sellerIcon.addEventListener('click', () => {
+            sellerDashboard.style.display = 'block';
         });
 
         cartIcon.addEventListener('click', () => {
@@ -1008,8 +1804,41 @@
             button.addEventListener('click', () => {
                 loginModal.style.display = 'none';
                 registerModal.style.display = 'none';
+                sellerRegisterModal.style.display = 'none';
+                createServiceModal.style.display = 'none';
+                paymentModal.style.display = 'none';
                 cartModal.style.display = 'none';
+                adminDashboard.style.display = 'none';
+                sellerDashboard.style.display = 'none';
             });
+        });
+
+        // Login type selection
+        customerLoginBtn.addEventListener('click', () => {
+            customerLoginBtn.classList.add('active');
+            sellerLoginBtn.classList.remove('active');
+            developerLoginBtn.classList.remove('active');
+            customerLoginForm.style.display = 'block';
+            sellerLoginForm.style.display = 'none';
+            developerLoginForm.style.display = 'none';
+        });
+
+        sellerLoginBtn.addEventListener('click', () => {
+            sellerLoginBtn.classList.add('active');
+            customerLoginBtn.classList.remove('active');
+            developerLoginBtn.classList.remove('active');
+            sellerLoginForm.style.display = 'block';
+            customerLoginForm.style.display = 'none';
+            developerLoginForm.style.display = 'none';
+        });
+
+        developerLoginBtn.addEventListener('click', () => {
+            developerLoginBtn.classList.add('active');
+            customerLoginBtn.classList.remove('active');
+            sellerLoginBtn.classList.remove('active');
+            developerLoginForm.style.display = 'block';
+            customerLoginForm.style.display = 'none';
+            sellerLoginForm.style.display = 'none';
         });
 
         showRegister.addEventListener('click', (e) => {
@@ -1022,6 +1851,40 @@
             e.preventDefault();
             registerModal.style.display = 'none';
             loginModal.style.display = 'flex';
+            // Show customer login by default
+            customerLoginBtn.click();
+        });
+
+        showSellerRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.style.display = 'none';
+            sellerRegisterModal.style.display = 'flex';
+        });
+
+        showSellerLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            sellerRegisterModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+            sellerLoginBtn.click();
+        });
+
+        createServiceBtn.addEventListener('click', () => {
+            if (userType === 'seller') {
+                createServiceModal.style.display = 'flex';
+            } else {
+                alert('Please login as a seller to create services');
+                loginModal.style.display = 'flex';
+                sellerLoginBtn.click();
+            }
+        });
+
+        sendVerification.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Simulate sending verification code
+            devSuccessMessage.style.display = 'block';
+            setTimeout(() => {
+                alert('Verification code has been sent to techaxiom0@gmail.com');
+            }, 1000);
         });
 
         // Add to Cart functionality
@@ -1033,6 +1896,165 @@
                 
                 addToCart(id, name, price);
             });
+        });
+
+        // Checkout button
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Your cart is empty');
+                return;
+            }
+            cartModal.style.display = 'none';
+            paymentModal.style.display = 'flex';
+            updatePaymentTotal();
+        });
+
+        // Complete payment
+        completePayment.addEventListener('click', () => {
+            // Validate payment form
+            const cardName = document.getElementById('cardName').value;
+            const cardNumber = document.getElementById('cardNumber').value;
+            const cardExpiry = document.getElementById('cardExpiry').value;
+            const cardCvc = document.getElementById('cardCvc').value;
+            const billingAddress = document.getElementById('billingAddress').value;
+            
+            if (!cardName || !cardNumber || !cardExpiry || !cardCvc || !billingAddress) {
+                alert('Please fill in all payment details');
+                return;
+            }
+            
+            // Simulate payment processing
+            alert('Payment processed successfully! Thank you for your purchase.');
+            cart = [];
+            updateCart();
+            paymentModal.style.display = 'none';
+        });
+
+        // Customer login form
+        customerLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('customerEmail').value;
+            const password = document.getElementById('customerPassword').value;
+            
+            // Simple validation for demo
+            if (email && password) {
+                userType = 'customer';
+                userIcon.innerHTML = '<i class="fas fa-user-check"></i>';
+                loginModal.style.display = 'none';
+                alert('Welcome back! You are now logged in as a customer.');
+            } else {
+                alert('Please enter valid credentials');
+            }
+        });
+
+        // Seller login form
+        sellerLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('sellerEmail').value;
+            const password = document.getElementById('sellerPassword').value;
+            
+            // Simple validation for demo
+            if (email && password) {
+                userType = 'seller';
+                userIcon.style.display = 'none';
+                sellerIcon.style.display = 'block';
+                loginModal.style.display = 'none';
+                sellerDashboard.style.display = 'block';
+                alert('Welcome back, Seller!');
+            } else {
+                alert('Please enter valid credentials');
+            }
+        });
+
+        // Developer login form
+        developerLoginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('devEmail').value;
+            const password = document.getElementById('devPassword').value;
+            const code = document.getElementById('devCode').value;
+            
+            // Check if it's the developer account
+            if (email === 'techaxiom0@gmail.com' && password === 'dev123' && code === '123456') {
+                userType = 'developer';
+                userIcon.style.display = 'none';
+                adminIcon.style.display = 'block';
+                loginModal.style.display = 'none';
+                adminDashboard.style.display = 'block';
+                alert('Welcome back, Developer!');
+            } else {
+                alert('Invalid credentials or verification code');
+            }
+        });
+
+        // Seller registration form
+        document.getElementById('sellerRegisterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('sellerRegisterName').value;
+            const email = document.getElementById('sellerRegisterEmail').value;
+            const password = document.getElementById('sellerRegisterPassword').value;
+            const confirm = document.getElementById('sellerRegisterConfirm').value;
+            const skills = document.getElementById('sellerSkills').value;
+            
+            if (password !== confirm) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            userType = 'seller';
+            userIcon.style.display = 'none';
+            sellerIcon.style.display = 'block';
+            sellerRegisterModal.style.display = 'none';
+            sellerDashboard.style.display = 'block';
+            alert(`Welcome ${name}! Your seller account has been created successfully.`);
+        });
+
+        // Create service form
+        createServiceForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('serviceTitle').value;
+            const category = document.getElementById('serviceCategory').value;
+            const description = document.getElementById('serviceDescription').value;
+            const price = document.getElementById('servicePrice').value;
+            const delivery = document.getElementById('serviceDelivery').value;
+            const revisions = document.getElementById('serviceRevisions').value;
+            
+            // Add service to the seller dashboard
+            const sellerServiceList = document.getElementById('sellerServiceList');
+            const serviceItem = document.createElement('div');
+            serviceItem.className = 'service-item';
+            serviceItem.innerHTML = `
+                <h4>${title}</h4>
+                <p>${description}</p>
+                <div class="service-actions">
+                    <button class="btn btn-seller">Edit</button>
+                    <button class="btn btn-outline">View Orders</button>
+                </div>
+            `;
+            sellerServiceList.appendChild(serviceItem);
+            
+            // Reset form
+            createServiceForm.reset();
+            createServiceModal.style.display = 'none';
+            alert('Service created successfully!');
+        });
+
+        // Register form
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirm = document.getElementById('registerConfirm').value;
+            
+            if (password !== confirm) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            userType = 'customer';
+            userIcon.innerHTML = '<i class="fas fa-user-check"></i>';
+            registerModal.style.display = 'none';
+            alert(`Welcome ${name}! Your account has been created successfully.`);
         });
 
         // Cart Functions
@@ -1079,7 +2101,7 @@
                     cartItemElement.className = 'cart-item';
                     cartItemElement.innerHTML = `
                         <div class="cart-item-img">
-                            <i class="fas fa-book"></i>
+                            <i class="fas fa-tools"></i>
                         </div>
                         <div class="cart-item-info">
                             <h4>${item.name}</h4>
@@ -1122,6 +2144,11 @@
             }
         }
 
+        function updatePaymentTotal() {
+            const total = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            paymentTotal.textContent = total.toFixed(2);
+        }
+
         function increaseQuantity(id) {
             const item = cart.find(item => item.id === id);
             if (item) {
@@ -1148,26 +2175,6 @@
             updateCart();
         }
 
-        // Form submission
-        document.getElementById('loginForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('Login functionality would be implemented here');
-            loginModal.style.display = 'none';
-        });
-
-        document.getElementById('registerForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            alert('Registration functionality would be implemented here');
-            registerModal.style.display = 'none';
-        });
-
-        checkoutBtn.addEventListener('click', () => {
-            alert('Checkout functionality would be implemented here');
-            cart = [];
-            updateCart();
-            cartModal.style.display = 'none';
-        });
-
         // Close modals when clicking outside
         window.addEventListener('click', (e) => {
             if (e.target === loginModal) {
@@ -1175,6 +2182,15 @@
             }
             if (e.target === registerModal) {
                 registerModal.style.display = 'none';
+            }
+            if (e.target === sellerRegisterModal) {
+                sellerRegisterModal.style.display = 'none';
+            }
+            if (e.target === createServiceModal) {
+                createServiceModal.style.display = 'none';
+            }
+            if (e.target === paymentModal) {
+                paymentModal.style.display = 'none';
             }
         });
     </script>
