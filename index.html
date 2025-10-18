@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rise Store - Digital Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-rocket logo-icon"></i>
+                    Rise <span>Store</span>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#user-services">Become a Seller</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <div class="user-icon" id="userIcon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="seller-icon" id="sellerIcon" style="display: none;">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="cart-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Find The Perfect Digital Services</h1>
+            <p>Connect with skilled freelancers to complete your projects. From web development to graphic design, find the right service for your needs.</p>
+            <div class="hero-btns">
+                <a href="#services" class="btn">Explore Services</a>
+                <a href="#user-services" class="btn btn-outline">Become a Seller</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="section categories" id="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popular Categories</h2>
+                <p>Browse services by category to find exactly what you need</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Web Development</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Graphic Design</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-pen-nib"></i>
+                    </div>
+                    <h3>Content Writing</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Digital Marketing</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Video Editing</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>App Development</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-bullhorn"></i>
+                    </div>
+                    <h3>Social Media</h3>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>SEO</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popular Services</h2>
+                <p>Discover the most in-demand services from our talented sellers</p>
+            </div>
+            <div class="services-grid">
+                <!-- Services will be dynamically injected here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Plans -->
+    <section class="section pricing" id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Choose Your Seller Plan</h2>
+                <p>Select the perfect plan to boost your visibility and sales</p>
+            </div>
+            <div class="pricing-grid">
+                <!-- Free Plan -->
+                <div class="pricing-card">
+                    <div class="plan-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Free</h3>
+                    <div class="price-amount">$0 <span>/month</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Create up to 3 service listings</li>
+                        <li><i class="fas fa-check"></i> Basic seller profile</li>
+                        <li><i class="fas fa-check"></i> Standard visibility in search</li>
+                        <li><i class="fas fa-times"></i> <del>Priority customer support</del></li>
+                        <li><i class="fas fa-times"></i> <del>Advanced analytics</del></li>
+                        <li><i class="fas fa-times"></i> <del>Withdraw earnings anytime</del></li>
+                    </ul>
+                    <button class="btn btn-outline" id="freePlanBtn">Get Started</button>
+                </div>
+
+                <!-- Basic Plan -->
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="plan-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Basic</h3>
+                    <div class="price-amount">$1 <span>/month</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Create up to 10 service listings</li>
+                        <li><i class="fas fa-check"></i> Enhanced seller profile</li>
+                        <li><i class="fas fa-check"></i> Higher visibility in search</li>
+                        <li><i class="fas fa-check"></i> Priority customer support</li>
+                        <li><i class="fas fa-check"></i> Basic analytics</li>
+                        <li><i class="fas fa-check"></i> Withdraw earnings anytime</li>
+                    </ul>
+                    <button class="btn" id="basicPlanBtn">Choose Plan</button>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="pricing-card">
+                    <div class="plan-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Professional</h3>
+                    <div class="price-amount">$5 <span>/month</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check"></i> Unlimited service listings</li>
+                        <li><i class="fas fa-check"></i> Premium seller profile</li>
+                        <li><i class="fas fa-check"></i> Highest visibility in search</li>
+                        <li><i class="fas fa-check"></i> 24/7 priority support</li>
+                        <li><i class="fas fa-check"></i> Advanced analytics dashboard</li>
+                        <li><i class="fas fa-check"></i> Instant withdrawals</li>
+                    </ul>
+                    <button class="btn btn-premium" id="proPlanBtn">Choose Plan</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Services Section -->
+    <section class="section user-services" id="user-services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Become a Seller</h2>
+                <p>Start selling your services and grow your business</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <i class="fas fa-plus-circle fa-3x"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Create Your Service</h3>
+                        <p>Set up your service with details, pricing, and delivery time. Showcase your skills to potential clients.</p>
+                        <button class="btn btn-seller" id="createServiceBtn">Create Service</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img">
+                        <i class="fas fa-chart-line fa-3x"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Grow Your Business</h3>
+                        <p>Use our tools to track performance, get insights, and optimize your services for better results.</p>
+                        <button class="btn btn-seller">View Analytics</button>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-img">
+                        <i class="fas fa-users fa-3x"></i>
+                    </div>
+                    <div class="service-info">
+                        <h3>Connect With Clients</h3>
+                        <p>Build relationships with clients, get reviews, and establish your reputation in the marketplace.</p>
+                        <button class="btn btn-seller">My Clients</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Rise Store</h3>
+                    <p>Your premier marketplace for digital services. Connect with talented freelancers and grow your business.</p>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/fares-boujeddien-b28115384?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://x.com/FBoujeddaien?t=lBh01D3NbHO-1kCCrkPidg&s=09" title="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#user-services">Become a Seller</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li>Services: risetech744@gmail.com</li>
+                        <li>Employment: techaxiom0@gmail.com</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Payment Methods</h3>
+                    <ul>
+                        <li>Credit/Debit Cards</li>
+                        <li>PayPal</li>
+                        <li>Bank Transfer</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Rise Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login to Rise Store</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+
+            <div class="login-options">
+                <button class="login-option-btn active" id="customerLoginBtn">Customer Login</button>
+                <button class="login-option-btn" id="sellerLoginBtn">Seller Login</button>
+            </div>
+
+            <!-- Customer Login Form -->
+            <form id="customerLoginForm">
+                <div class="form-group">
+                    <label for="customerEmail">Email</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPassword">Password</label>
+                    <input type="password" id="customerPassword" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Login as Customer</button>
+                <div class="form-footer">
+                    <a href="#">Forgot Password?</a>
+                    <a href="#" id="showRegister">Create Account</a>
+                </div>
+            </form>
+
+            <!-- Seller Login Form -->
+            <form id="sellerLoginForm" style="display: none;">
+                <div class="form-group">
+                    <label for="sellerEmail">Email</label>
+                    <input type="email" id="sellerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="sellerPassword">Password</label>
+                    <input type="password" id="sellerPassword" required>
+                </div>
+                <button type="submit" class="btn btn-seller" style="width: 100%;">Login as Seller</button>
+                <div class="form-footer">
+                    <a href="#">Forgot Password?</a>
+                    <a href="#" id="showSellerRegister">Become a Seller</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Customer Account</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirm">Confirm Password</label>
+                    <input type="password" id="registerConfirm" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Create Account</button>
+                <div class="form-footer">
+                    <a href="#" id="showLogin">Already have an account?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Seller Register Modal -->
+    <div class="modal" id="sellerRegisterModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Become a Seller</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+
+            <div class="verification-steps">
+                <div class="verification-step active" id="step1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Account</div>
+                </div>
+                <div class="verification-step" id="step2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Verification</div>
+                </div>
+                <div class="verification-step" id="step3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Payment</div>
+                </div>
+            </div>
+
+            <!-- Step 1: Account Creation -->
+            <form id="sellerRegisterFormStep1">
+                <div class="form-group">
+                    <label for="sellerRegisterName">Full Name</label>
+                    <input type="text" id="sellerRegisterName" required>
+                </div>
+                <div class="form-group">
+                    <label for="sellerRegisterEmail">Email</label>
+                    <input type="email" id="sellerRegisterEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="sellerRegisterPassword">Password</label>
+                    <input type="password" id="sellerRegisterPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="sellerRegisterConfirm">Confirm Password</label>
+                    <input type="password" id="sellerRegisterConfirm" required>
+                </div>
+                <div class="form-group">
+                    <label for="sellerSkills">Your Skills</label>
+                    <input type="text" id="sellerSkills" placeholder="e.g. Web Design, Content Writing" required>
+                </div>
+                <button type="button" class="btn btn-seller" style="width: 100%;" id="nextToStep2">Continue to Verification</button>
+                <div class="form-footer">
+                    <a href="#" id="showSellerLogin">Already a seller?</a>
+                </div>
+            </form>
+
+            <!-- Step 2: Identity Verification -->
+            <form id="sellerRegisterFormStep2" style="display: none;">
+                <div class="form-group">
+                    <label for="idType">ID Type</label>
+                    <select id="idType" required>
+                        <option value="">Select ID Type</option>
+                        <option value="passport">Passport</option>
+                        <option value="national_id">National ID</option>
+                        <option value="driver_license">Driver's License</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="idNumber">ID Number</label>
+                    <input type="text" id="idNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="idFront">ID Front Photo</label>
+                    <input type="file" id="idFront" accept="image/*" required>
+                </div>
+                <div class="form-group">
+                    <label for="idBack">ID Back Photo</label>
+                    <input type="file" id="idBack" accept="image/*" required>
+                </div>
+                <div class="form-group">
+                    <label for="selfiePhoto">Selfie with ID</label>
+                    <input type="file" id="selfiePhoto" accept="image/*" required>
+                </div>
+                <div class="payment-security">
+                    <i class="fas fa-lock"></i>
+                    <span>Your documents are secure and encrypted</span>
+                </div>
+                <button type="button" class="btn btn-outline" style="width: 48%;" id="backToStep1">Back</button>
+                <button type="button" class="btn btn-seller" style="width: 48%; float: right;" id="nextToStep3">Continue to Payment</button>
+            </form>
+
+            <!-- Step 3: Payment Setup -->
+            <form id="sellerRegisterFormStep3" style="display: none;">
+                <div class="form-group">
+                    <label>Select Payment Method</label>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button type="button" class="btn btn-outline" style="flex: 1;" id="selectPaypal">PayPal</button>
+                        <button type="button" class="btn btn-outline" style="flex: 1;" id="selectBank">Bank Account</button>
+                    </div>
+                </div>
+
+                <!-- PayPal Form -->
+                <div id="paypalForm" style="display: none;">
+                    <div class="form-group">
+                        <label for="paypalEmail">PayPal Email</label>
+                        <input type="email" id="paypalEmail">
+                    </div>
+                </div>
+
+                <!-- Bank Account Form -->
+                <div id="bankForm" style="display: none;">
+                    <div class="form-group">
+                        <label for="bankName">Bank Name</label>
+                        <input type="text" id="bankName">
+                    </div>
+                    <div class="form-group">
+                        <label for="accountNumber">Account Number</label>
+                        <input type="text" id="accountNumber">
+                    </div>
+                    <div class="form-group">
+                        <label for="routingNumber">Routing Number</label>
+                        <input type="text" id="routingNumber">
+                    </div>
+                </div>
+
+                <div class="payment-security">
+                    <i class="fas fa-lock"></i>
+                    <span>Your payment information is secure and encrypted</span>
+                </div>
+                <button type="button" class="btn btn-outline" style="width: 48%;" id="backToStep2">Back</button>
+                <button type="submit" class="btn btn-seller" style="width: 48%; float: right;">Complete Registration</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Plan Payment Modal -->
+    <div class="modal" id="planPaymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="planPaymentTitle">Upgrade Your Plan</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="payment-form">
+                <div class="form-group">
+                    <label for="planCardName">Name on Card</label>
+                    <input type="text" id="planCardName" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="planCardNumber">Card Number</label>
+                    <input type="text" id="planCardNumber" placeholder="1234 5678 9012 3456" required>
+                </div>
+                <div class="card-row">
+                    <div class="form-group">
+                        <label for="planCardExpiry">Expiry Date</label>
+                        <input type="text" id="planCardExpiry" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="planCardCvc">CVC</label>
+                        <input type="text" id="planCardCvc" placeholder="123" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="planBillingAddress">Billing Address</label>
+                    <input type="text" id="planBillingAddress" placeholder="123 Main St, City, Country" required>
+                </div>
+
+                <div class="payment-security">
+                    <i class="fas fa-lock"></i>
+                    <span>Your payment information is secure and encrypted</span>
+                </div>
+
+                <button type="button" class="btn btn-payment" id="completePlanPayment">
+                    <i class="fas fa-lock"></i> Pay Now - $<span id="planPaymentAmount">0</span>
+                </button>
+
+                <div class="payment-methods" style="margin-top: 1.5rem; justify-content: center;">
+                    <div class="payment-method" style="padding: 10px;">
+                        <i class="fab fa-cc-visa payment-icon"></i>
+                    </div>
+                    <div class="payment-method" style="padding: 10px;">
+                        <i class="fab fa-cc-mastercard payment-icon"></i>
+                    </div>
+                    <div class="payment-method" style="padding: 10px;">
+                        <i class="fab fa-cc-paypal payment-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Service Modal -->
+    <div class="modal" id="createServiceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Service</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+
+            <!-- Plan Limit Warning for Free Users -->
+            <div class="plan-limit-warning" id="planLimitWarning" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                You've reached your service limit with the Free plan. Upgrade to create more services.
+                <button class="btn btn-premium" style="margin-top: 10px; width: 100%;" id="upgradeFromLimit">Upgrade Plan</button>
+            </div>
+
+            <form id="createServiceForm">
+                <div class="form-group">
+                    <label for="serviceTitle">Service Title</label>
+                    <input type="text" id="serviceTitle" placeholder="e.g. Professional Logo Design" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceCategory">Category</label>
+                    <select id="serviceCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="web-development">Web Development</option>
+                        <option value="graphic-design">Graphic Design</option>
+                        <option value="content-writing">Content Writing</option>
+                        <option value="digital-marketing">Digital Marketing</option>
+                        <option value="video-editing">Video Editing</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="serviceDescription">Service Description</label>
+                    <textarea id="serviceDescription" rows="4" placeholder="Describe what you will deliver..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="servicePrice">Price ($)</label>
+                    <input type="number" id="servicePrice" min="5" max="1000" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceDelivery">Delivery Time (Days)</label>
+                    <input type="number" id="serviceDelivery" min="1" max="30" required>
+                </div>
+                <div class="form-group">
+                    <label for="serviceRevisions">Number of Revisions</label>
+                    <input type="number" id="serviceRevisions" min="0" max="10" required>
+                </div>
+                <button type="submit" class="btn btn-seller" style="width: 100%;">Create Service</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Complete Your Purchase</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="payment-form">
+                <div class="form-group">
+                    <label for="cardName">Name on Card</label>
+                    <input type="text" id="cardName" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                </div>
+                <div class="card-row">
+                    <div class="form-group">
+                        <label for="cardExpiry">Expiry Date</label>
+                        <input type="text" id="cardExpiry" placeholder="MM/YY" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cardCvc">CVC</label>
+                        <input type="text" id="cardCvc" placeholder="123" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="billingAddress">Billing Address</label>
+                    <input type="text" id="billingAddress" placeholder="123 Main St, City, Country" required>
+                </div>
+
+                <div class="payment-security">
+                    <i class="fas fa-lock"></i>
+                    <span>Your payment information is secure and encrypted</span>
+                </div>
+
+                <button type="button" class="btn btn-payment" id="completePayment">
+                    <i class="fas fa-lock"></i> Pay Now - $<span id="paymentTotal">0.00</span>
+                </button>
+
+                <div class="payment-methods" style="margin-top: 1.5rem; justify-content: center;">
+                    <div class="payment-method" style="padding: 10px;">
+                        <i class="fab fa-cc-visa payment-icon"></i>
+                    </div>
+                    <div class="payment-method" style="padding: 10px;">
+                        <i class="fab fa-cc-mastercard payment-icon"></i>
+                    </div>
+                    <div class="payment-method" style="padding: 10px;">
+                        <i class="fab fa-cc-paypal payment-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here dynamically -->
+            <p id="emptyCartMessage">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn" style="width: 100%;" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Seller Dashboard -->
+    <div class="seller-dashboard" id="sellerDashboard">
+        <div class="dashboard-header">
+            <h2>Seller Dashboard</h2>
+            <button class="close-modal">&times;</button>
+        </div>
+        <div class="dashboard-content">
+            <div class="dashboard-section">
+                <h3>My Plan: <span id="currentPlan">Free</span></h3>
+                <p>Services Created: <span id="servicesCount">0</span>/<span id="servicesLimit">3</span></p>
+                <button class="btn btn-premium" id="upgradePlanBtn">Upgrade Plan</button>
+            </div>
+
+            <div class="dashboard-section">
+                <h3>My Services</h3>
+                <div class="service-list" id="sellerServiceList">
+                    <!-- Services will be added dynamically -->
+                </div>
+                <button class="btn btn-seller" style="margin-top: 1rem;" id="createServiceDashboardBtn">
+                    <i class="fas fa-plus"></i> Add New Service
+                </button>
+            </div>
+
+            <div class="dashboard-section">
+                <h3>Payment Account</h3>
+                <p id="paymentAccountStatus">No payment account linked</p>
+                <button class="btn btn-outline" id="managePaymentAccount">Manage Payment Account</button>
+            </div>
+
+            <div class="dashboard-section">
+                <h3>Recent Orders</h3>
+                <p>You have <span id="pendingOrders">0</span> pending orders and <span id="completedOrders">0</span> completed orders.</p>
+                <button class="btn btn-outline">View All Orders</button>
+            </div>
+
+            <div class="dashboard-section">
+                <h3>Earnings</h3>
+                <p>Total Earnings: $<span id="totalEarnings">0</span> | Available for Withdrawal: $<span id="availableEarnings">0</span></p>
+                <button class="btn btn-seller" id="withdrawEarnings">Withdraw Funds</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
